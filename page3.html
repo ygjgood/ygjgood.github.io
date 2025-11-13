@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Page 3 · 照片墙</title>
+  <style>
+    /* 一、全屏温和渐变 + 居中 */
+    html,body{
+      height:100%; margin:0;
+      background:linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+      display:flex; align-items:center; justify-content:center;
+      font-family: "STXingkai","KaiTi",serif;
+    }
+
+    /* 二、墙：更宽留白 */
+    .wall{
+      position:relative;
+      width:min(95vw, 1400px);
+      height:min(85vh, 800px);
+      padding:60px; /* 内边距制造呼吸感 */
+      box-sizing:border-box;
+    }
+
+    /* 三、相框：再放大 */
+    .frame{
+      position:absolute;
+      width:280px; height:360px;
+      background:#fff; padding:20px;
+      box-shadow:0 15px 40px rgba(0,0,0,.25);
+      transition:.4s ease;
+    }
+    .frame img{
+      width:100%; height:100%;
+      object-fit:cover;
+    }
+
+    /* 四、文字毛玻璃：置顶 + 加量 */
+    .text-float{
+      position:absolute;
+      top:50%; left:50%;
+      transform:translate(-50%, -50%);
+      z-index:100; /* 绝对压顶 */
+      width:420px;
+      padding:50px 60px;
+      border-radius:16px;
+      background:rgba(255,255,255,.32);
+      backdrop-filter:blur(12px);
+      box-shadow:0 12px 35px rgba(0,0,0,.18);
+      color:#4a3426;
+      text-align:center;
+      line-height:1.9;
+    }
+    .text-float h3{
+      margin:0 0 20px;
+      font-size:32px;
+      letter-spacing:4px;
+    }
+    .text-float p{
+      font-size:20px;
+      letter-spacing:1.5px;
+    }
+
+    /* 五、相框位置：整体拉远 1.5 倍 */
+    .f1{ top:0; left:0; transform:rotate(-6deg); }
+    .f2{ top:8%; right:0; transform:rotate(5deg); }
+    .f3{ bottom:0; left:12%; transform:rotate(-4deg); }
+    .f4{ bottom:8%; right:18%; transform:rotate(7deg); }
+
+    /* 六、悬停摆正 */
+    .frame:hover{ transform:rotate(0) scale(1.05); }
+
+    /* 七、小屏折叠 */
+    @media (max-width:900px){
+      .frame{ width:200px; height:260px; padding:15px; }
+      .text-float{ width:80%; padding:30px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wall">
+    <!-- 四张放大相框 -->
+    <div class="frame f1"><img src="5.jpg" alt=""></div>
+    <div class="frame f2"><img src="6.jpg" alt=""></div>
+    <div class="frame f3"><img src="7.jpg" alt=""></div>
+    <div class="frame f4"><img src="8.jpg" alt=""></div>
+
+    <!-- 毛玻璃文字：置顶 + 加量 -->
+    <div class="text-float">
+      <h3>我们·恋爱 200 天</h3>
+      <p>
+        两百个晨昏，山水万程；<br>
+        每一次日升月落，皆因有你才成风景。<br>
+        春听鸟、夏捕蝉、秋看枫叶、冬煮白雪，<br>
+        想把余生所有温柔，都挂在你的笑眼里。<br>
+        今日纪念日，愿往后风雪春华，一起走过。
+      </p>
+    </div>
+  </div>
+</body>
+</html>

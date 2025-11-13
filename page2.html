@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>纪念日·生辰</title>
+  <style>
+    /* 0. 字体：行楷体系 */
+    html, body {
+      font-family: "STXingkai", "STKaiti", "KaiTi", "楷体", serif;
+    }
+
+    /* 1. 全屏温和渐变 */
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 2. 横向布局：左图 | 文字板 | 右图 */
+    .layout {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    /* 3. 两侧图片 */
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .side img {
+      width: 280px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+      transition: 0.3s;
+    }
+    .left1  { transform: rotate(-10deg); }
+    .left2  { transform: rotate(7deg); }
+    .right1 { transform: rotate(10deg); }
+    .right2 { transform: rotate(-6deg); }
+    .side img:hover { transform: rotate(0) scale(1.05); }
+
+    /* 4. 文字板：毛玻璃 */
+    .text-board {
+      width: 520px;
+      padding: 50px 60px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      color: #333;
+      font-size: 22px;
+      text-align: center;
+      line-height: 1.9;
+      letter-spacing: 1px;
+    }
+    .text-board h2 {
+      margin: 0 0 20px;
+      font-size: 36px;
+      font-weight: normal;
+      color: #5c3b28;
+    }
+
+    /* 5. 小屏适配 */
+    @media (max-width: 900px) {
+      .side { display: none; }
+      .layout { flex-direction: column; gap: 30px; }
+    }
+
+    /* 6. 音乐浮钮 */
+    .music-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 46px;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      font-size: 22px;
+      color: #fff;
+      user-select: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== 背景音乐 ===== -->
+  <audio id="bgm" loop autoplay muted>
+    <source src="sample this.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ===== 内容区 ===== -->
+  <div class="layout">
+    <!-- 左侧 -->
+    <div class="side">
+      <img class="left1" src="pic1.jpg" alt="左1">
+      <img class="left2" src="pic2a.jpg" alt="左2">
+    </div>
+
+    <!-- 中央文字 -->
+    <div class="text-board">
+      <h2>寳貝紀念日快樂　生辰快樂</h2>
+      <p>
+        今日是我們牽手的第二百個晨昏。<br>
+        一路山水作證，風月為媒；<br>
+        那些笑過的巷口、踏過的落霞，<br>
+        皆在心底開成靜好的花。<br><br>
+        往後的時光，願仍與你並肩，<br>
+        把日子過成詩，把歲月讀成歌；<br>
+        春聽鳥、夏賞荷、秋觀月、冬煮雪——<br>
+        細水長流，生生不負。
+      </p>
+    </div>
+
+    <!-- 右侧 -->
+    <div class="side">
+      <img class="right1" src="pic2b.jpg" alt="右1">
+      <img class="right2" src="pic2c.jpg" alt="右2">
+    </div>
+  </div>
+
+  <!-- ===== 音乐开关 ===== -->
+  <div class="music-toggle" id="musicBtn" title="点击开关音乐">🎵</div>
+
+  <script>
+    /* ===== 音乐控制 ===== */
+    const bgm = document.getElementById('bgm');
+    const btn = document.getElementById('musicBtn');
+
+    /* 首次点击任意处：解除静音+播放 */
+    document.body.addEventListener('click', function firstPlay() {
+      bgm.muted = false;
+      bgm.play().catch(() => {});
+      btn.textContent = '🔇';
+      document.body.removeEventListener('click', firstPlay);
+    }, { once: true });
+
+    /* 右下角按钮：关/开切换 */
+    btn.addEventListener('click', () => {
+      if (bgm.paused || bgm.muted) {
+        bgm.muted = false;
+        bgm.play().catch(() => {});
+        btn.textContent = '🔇';
+      } else {
+        bgm.muted = true;
+        btn.textContent = '🎵';
+      }
+    });
+  </script>
+</body>
+</html>
